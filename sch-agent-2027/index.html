@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SCH Email Agent 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE work: a client proposal, calm and specific
+   IDEA the agent's own chat window, the same object shown in the video
+   PICTURE the video up top, then a working prototype of the chat plus campaign panel
+   COLOUR warm paper ground, deep green lead, terracotta for the 11th hour
+   TYPE Inter throughout, heavy for titles
+   LAYOUT title across the top, video full width beneath; sections stack; prototype is chat left, panel right, stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f5f1ea,#141a17);--card:light-dark(#ffffff,#1d2520);--soft:light-dark(#fbf9f5,#18201c);--ink:light-dark(#1f2a24,#ece8e0);--mut:light-dark(#6c726c,#a3aaa3);--line:light-dark(#e2dcd2,#2f3a33);--green:light-dark(#2f5d50,#6fae98);--greenbg:light-dark(#2f5d50,#2f5d50);--terra:light-dark(#c8643b,#e08a62);--tint:light-dark(#e9f0ec,#1f2d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--green)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0;font-size:14px;color:var(--mut)}
+header.top b{color:var(--green);font-weight:700}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 14px;text-wrap:balance;font-weight:800}
+h1 span{color:var(--green)}
+.lede{font-size:19px;max-width:760px;margin:0 0 26px}
+.video{border-radius:18px;overflow:hidden;background:#000;box-shadow:0 1px 0 var(--line)}
+.video{position:relative}.video video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.play{position:absolute;left:50%;top:71%;transform:translate(-50%,-50%);width:clamp(64px,9vw,104px);height:clamp(64px,9vw,104px);border-radius:50%;border:0;background:var(--greenbg);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .2s}
+.play:hover{transform:translate(-50%,-50%) scale(1.06)}
+.play svg{width:46%;height:46%;fill:currentColor;margin-left:6%}
+.played .play{display:none}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:28px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px}
+nav.toc a:hover{background:var(--tint)}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+h2{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+ul.tight,ol.tight{margin:0;padding-left:20px}ul.tight li{margin:6px 0}ul.tight ul{margin:6px 0 0;padding-left:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{display:block;font-size:clamp(30px,4vw,40px);line-height:1;color:var(--green);letter-spacing:-.02em}
+.stat span{font-size:14px;color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pill{background:var(--greenbg);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.pill.o{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.week{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:8px}
+.lane{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center;margin:14px 0}
+.lane small{font-weight:600;font-size:14px}
+.track{position:relative;height:34px;border-radius:17px;background:var(--soft);border:1px solid var(--line)}
+.seg{position:absolute;top:4px;bottom:4px;border-radius:13px;font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.days{display:grid;grid-template-columns:9.5em repeat(5,minmax(0,1fr));gap:0 12px;font-size:13px;color:var(--mut)}
+.days span:first-child{visibility:hidden}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;counter-reset:s}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px}
+.flow div b{display:block;font-size:15px;margin-bottom:2px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.tile p{margin:0;color:var(--mut);font-size:15px}
+/* prototype */
+.proto{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.chat{background:var(--soft);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;height:640px;overflow:hidden}
+.chat-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.chat-h b{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--terra);display:inline-block}
+.live{color:var(--green);font-weight:600;font-size:13px}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%}
+.msg .who{font-size:12px;color:var(--mut);margin-bottom:3px}
+.msg .who b{color:var(--ink)}
+.bub{padding:11px 15px;border-radius:18px;font-size:15px}
+.me{align-self:flex-end;text-align:right}
+.me .bub{background:var(--greenbg);color:#fff;text-align:left}
+.ag .bub{background:var(--card);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:8px;max-width:440px}
+.card .lab{font-size:12px;font-weight:700;color:var(--terra);display:flex;justify-content:space-between}
+.card .lab span{color:var(--mut);font-weight:500}
+.meta{font-size:13px;margin:8px 0;display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:2px 8px}
+.meta i{font-style:normal;color:var(--mut)}
+.viewport{height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:#fff;position:relative}
+.viewport img{display:block;width:100%;height:auto}
+.hl{position:absolute;left:14%;right:14%;top:3.0%;height:1.9%;border:3px solid var(--terra);border-radius:10px;pointer-events:none}
+.rows{font-size:14px}
+.rows div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.rows div i{font-style:normal;color:var(--mut)}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13px;padding:3px 0}
+.bars s{display:block;height:12px;border-radius:6px;background:var(--line);text-decoration:none}
+.bars .top s{background:var(--green)}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.steps{display:flex;gap:6px;margin-top:8px}
+.steps div{flex:1;font-size:12px;font-weight:600;color:var(--mut)}
+.steps div::before{content:"";display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:6px}
+.steps .on{color:var(--ink)}.steps .on::before{background:var(--green)}
+.typing{display:flex;gap:5px;padding:14px 16px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none}}
+.composer{border-top:1px solid var(--line);padding:10px;background:var(--card)}
+#sugg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#sugg button{font:600 13px Inter,sans-serif;background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;text-align:left}
+form.row{display:flex;gap:8px}
+#q{flex:1;font:16px Inter,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button.go{font:600 15px Inter,sans-serif;background:var(--greenbg);color:#fff;border:0;border-radius:12px;padding:0 18px;min-height:44px;cursor:pointer}
+button:focus-visible,#q:focus-visible,a:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.panel h3{font-size:20px;margin:0}
+.status{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:var(--tint);color:var(--green)}
+.status.wait{background:color-mix(in srgb,var(--terra) 18%,transparent);color:var(--terra)}
+#act{list-style:none;margin:0;padding:0;font-size:13px;max-height:220px;overflow-y:auto}
+#act li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+#act li i{font-style:normal;color:var(--mut);white-space:nowrap}
+.reset{align-self:flex-start;font:600 14px Inter,sans-serif;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.timeline .tile b{color:var(--green);font-size:14px}
+.prose{max-width:860px}
+.prose section{padding:44px 0}
+.prose p,.prose li{font-size:17px}
+.tryband{background:var(--greenbg);color:#fff;padding:52px 0 40px;border:0;margin-top:40px}
+.tryband h2{color:#fff;font-size:clamp(30px,4vw,44px)}
+.tryhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.tryhead p{font-size:18px;margin:0;color:#e3eee9}
+.how3{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:h}
+.how3 li{counter-increment:h;display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:10px;font-size:16px;color:#e3eee9}
+.how3 li::before{content:counter(h);width:32px;height:32px;border-radius:50%;background:#fff;color:#2f5d50;font-weight:800;display:grid;place-items:center}
+.how3 b{color:#fff}
+.tryband .chat,.tryband .panel{box-shadow:0 18px 50px rgba(0,0,0,.25);border:0}
+.tryband .chat{color:var(--ink)}
+.tryband .panel{color:var(--ink)}
+.light{color:#cfe0d8!important;margin-top:14px}
+.prog{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mut);font-weight:600}
+.prog i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--green)}
+.tap{font-size:12px;font-weight:700;color:var(--terra);margin:0 0 6px 2px}
+#sugg button{font:600 15px Inter,sans-serif!important;background:var(--terra)!important;color:#fff!important;border:0!important;padding:12px 16px!important;border-radius:14px!important;box-shadow:0 0 0 0 color-mix(in srgb,var(--terra) 60%,transparent);animation:pulse 1.8s infinite}
+#sugg button::after{content:"  →"}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--terra) 55%,transparent)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){#sugg button{animation:none}}
+@media(max-width:860px){.tryhead{grid-template-columns:minmax(0,1fr)}}
+footer{padding:36px 0 60px;color:var(--mut);font-size:14px}
+@media(max-width:860px){.cols,.proto{grid-template-columns:minmax(0,1fr)}.chat{height:600px}}
+@media(max-width:600px){.lane,.days{grid-template-columns:6.5em minmax(0,1fr)}.days{grid-template-columns:6.5em repeat(5,minmax(0,1fr))}.msg{max-width:94%}h2{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><b>Common Ground Marketing</b><span>Schwarzman Scholars · 2027 proposal</span></header>
+  <h1>A full-time email program <span>on a part-time budget.</span></h1>
+  <p class="lede">A proposal for a 2027 Schwarzman Scholars email agent: you ask in plain language, it builds, proofs and schedules in Slate, and nothing goes out without your approval.</p>
+  <div class="video" id="vwrap"><video id="vid" playsinline preload="metadata" poster="poster.jpg"><source src="agent-video.mp4" type="video/mp4"></video><button class="play" id="play" type="button" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+</div>
+
+
+
+<section id="try" class="tryband">
+ <div class="wrap">
+  <div class="tryhead">
+    <div>
+      <h2>Try the agent yourself</h2>
+      <p>You're the Sia account manager. It's 8:41 PM the night before the quarterly newsletter goes out. Send the agent five requests and watch it build, proof and schedule the send.</p>
+    </div>
+    <ol class="how3"><li><span><b>Tap</b> the highlighted request</span></li><li><span><b>Watch</b> the agent reply and the campaign update</span></li><li><span><b>Keep going</b> until it's scheduled</span></li></ol>
+  </div>
+  <div class="proto">
+    <div class="chat">
+      <div class="chat-h"><b><span class="dot"></span>SCH Email Agent</b><span class="prog" id="prog"></span></div>
+      <div id="log" aria-live="polite"></div>
+      <div class="composer">
+        <div class="tap" id="tapl">Tap to send</div>
+        <div id="sugg"></div>
+        <form class="row" id="f"><input id="q" autocomplete="off" placeholder="Or type your own request" aria-label="Message the agent"><button class="go" type="submit">Send</button></form>
+      </div>
+    </div>
+    <aside class="panel">
+      <div><span class="note" style="margin:0">Campaign</span><h3>Q3 2026 Quarterly Newsletter</h3></div>
+      <div><span class="status" id="st">Waiting on request</span></div>
+      <div class="rows" id="fields"></div>
+      <div><h3 style="font-size:15px">Activity</h3><ul id="act"></ul></div>
+      <button class="reset" id="reset" type="button">Start over</button>
+    </aside>
+  </div>
+ </div>
+</section>
+
+<div class="wrap prose">
+<section id="how">
+  <h2>How it would work</h2>
+  <p>You work with the agent the same way you work with me today. It takes over the building, proofing and scheduling I do now.</p>
+  <ul class="tight">
+    <li><b>Chat with it in Teams.</b> Message the agent the way you message me now.</li>
+    <li><b>Or use its own web page.</b> A private link where you can prompt it like a chatbot, see proofs and check what's scheduled.</li>
+    <li><b>It runs on its own.</b>
+      <ul>
+        <li>It lives on a cloud server or a dedicated machine, so it's always on, nights and weekends included, and isn't tied to anyone's laptop.</li>
+        <li>It works in Slate through a login you approve, which could be an existing one, like mine.</li>
+        <li>Slate doesn't have an official Claude connector, so the agent works through Slate's web interface, on the same screens I use today.</li>
+        <li>It keeps the 2026 builds, queries, templates and brand rules as its reference, so every request starts with full context.</li>
+        <li>Every action it takes is logged, so we can see exactly what it did and trace any issue back to its source.</li>
+        <li>I review those logs, check that it's working as expected and keep it updated.</li>
+      </ul>
+    </li>
+  </ul>
+  <h3>How this differs from this year</h3>
+  <p>This year, the work ran on my hours. In 2027, you'd license the agent itself instead of paying for my time. We'd work out the details together.</p>
+</section>
+
+<section id="problem">
+  <h2>Why now</h2>
+  <p>Schwarzman Scholars email runs as a sprint from spring through fall, with welcome, info session, application tips, deadline, refinement and newsletter sends often in flight at once. In 2025, 100.5K people received a marketing email, an average of 10.4 each (SCH 2025 Wrap Report).</p>
+  <p>Last year, approvals and Figma edits kept landing late, so building, proofing and sign-off piled up in the final hours before send, four or five times a month. That rhythm needs someone always available. The budget covers a few hours a month.</p>
+  <div class="week">
+    <h3>One send: how it should go vs. how it went</h3>
+    <div class="days"><span>.</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+    <div class="lane"><small>Should go</small><div class="track">
+      <div class="seg" style="left:1%;width:18%;background:var(--tint);color:var(--green)">Figma final</div>
+      <div class="seg" style="left:21%;width:18%;background:var(--tint);color:var(--green)">Build</div>
+      <div class="seg" style="left:41%;width:18%;background:var(--tint);color:var(--green)">Proof, edits</div>
+      <div class="seg" style="left:61%;width:18%;background:var(--tint);color:var(--green)">Approved</div>
+      <div class="seg" style="left:81%;width:18%;background:var(--greenbg);color:#fff">Send</div></div></div>
+    <div class="lane"><small>Actually went</small><div class="track">
+      <div class="seg" style="left:1%;width:74%;background:color-mix(in srgb,var(--terra) 20%,transparent);color:var(--terra)">Figma still changing</div>
+      <div class="seg" style="left:76%;width:23%;background:var(--terra);color:#fff">Everything else</div></div></div>
+  </div>
+</section>
+
+<section id="knows">
+  <h2>It already knows how Schwarzman Scholars email works</h2>
+  <ul class="tight">
+    <li><b>Slate:</b> the templates, settings and build process behind every 2026 send.</li>
+    <li><b>Audiences:</b> how each SCH query and population is built, so it can explain who a send is going to.</li>
+    <li><b>Your brand:</b> the templates, Figma handoffs, layout and footer rules.</li>
+    <li><b>A year of history:</b> every 2026 campaign as a reference, so its recommendations on timing and content come from your own results.</li>
+  </ul>
+</section>
+
+<section id="guardrails">
+  <h2>Nothing sends without a human yes</h2>
+  <ul class="tight">
+    <li>Every send waits for approval from a named approver.</li>
+    <li>Proofs go only to the people you list.</li>
+    <li>Every request, change and approval is logged in the conversation.</li>
+    <li>I oversee the agent and step in on anything new or unusual.</li>
+  </ul>
+</section>
+
+<section id="plan">
+  <h2>Proposed plan</h2>
+  <ul class="tight">
+    <li><b>December 2026 to January 2027:</b> a one-time strategy project ahead of the 2027 cycle.</li>
+    <li><b>Before the 2027 sprint:</b> set up the agent, connect it to Slate and test it on real requests.</li>
+    <li><b>Spring through fall 2027:</b> the agent is live for the enrollment sprint.</li>
+  </ul>
+</section>
+
+<footer>Kaylyn Murray · Common Ground Marketing · hello@kaylynkuehn.com</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const log=$('#log'),sugg=$('#sugg'),act=$('#act'),st=$('#st'),fields=$('#fields');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIMES=['8:41 PM','9:02 PM','9:05 PM','9:06 PM','9:08 PM'];
+let step=0,busy=false,state={};
+const base=()=>({Figma:'Not received',Proof:'None yet',Audience:'Not set',Send:'Not scheduled',Approver:'Not set'});
+function renderFields(){fields.innerHTML=Object.entries(state).map(([k,v])=>`<div><i>${esc(k)}</i><span>${esc(v)}</span></div>`).join('')}
+function activity(t,txt){const li=document.createElement('li');li.innerHTML=`<i>${esc(t)}</i><span>${esc(txt)}</span>`;act.prepend(li)}
+function setStatus(txt,wait){st.textContent=txt;st.className='status'+(wait?' wait':'')}
+function add(who,html,time){const d=document.createElement('div');d.className='msg '+(who==='me'?'me':'ag');
+ d.innerHTML=`<div class="who"><b>${who==='me'?'You':'Email Agent'}</b> ${esc(time)}</div>${html}`;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function proof(v){return `<div class="card"><div class="lab">PROOF v${v}<span>Sent to you</span></div>
+ <div class="meta"><i>From</i><span>Schwarzman Scholars Admissions</span><i>Subject</i><span>A generation of leaders in one place – explore our reunion highlights</span></div>
+ <div class="viewport"><div style="position:relative"><img src="email-v${v}.jpg" alt="Proof ${v} of the quarterly newsletter">${v===2?'<div class="hl"></div>':''}</div></div>
+ <div class="note">Scroll the proof to see the full email.</div></div>`}
+const AUD=`<div class="card"><div class="lab">AUDIENCE<span>Slate query</span></div><div class="rows">
+ <div><i>Query</i><span>2026 Q3 Newsletter</span></div><div><i>Who</i><span>Selected Scholars with an email on file</span></div>
+ <div><i>Created</i><span>On or after Jan 1, 2023</span></div><div><i>Opt-outs</i><span>Handled by Slate at send</span></div></div></div>`;
+const TW=[['12–7am',30.29],['8–10am',35.61],['11am–1pm',31.27],['2–4pm',32.90],['5–7pm',32.08],['8–10pm',30.15],['11pm–12am',30.39]];
+const TIMECARD=`<div class="card"><div class="lab">OPEN RATE BY LOCAL INBOX TIME<span>2024–2025</span></div><div class="bars">${
+ TW.map(([l,v])=>`<div class="${v===35.61?'top':''}"><span>${l}</span><s style="width:${((v-28)/(36-28)*100).toFixed(0)}%"></s><em>${v.toFixed(1)}%</em></div>`).join('')
+}</div><div class="note">Source: SCH 2026 Email Strategy, Slate data 1/2024–11/2025.</div></div>`;
+const statusCard=n=>`<div class="card"><div class="lab">STATUS<span>${n>=1?'Approved Fri 9:12 AM':'Waiting on Conor'}</span></div><div class="steps">
+ <div class="on">Proof sent to Conor</div><div class="${n>=1?'on':''}">Approved</div><div class="${n>=2?'on':''}">Scheduled</div></div></div>`;
+const FLOW=[
+ {ask:'Final Figma for the quarterly newsletter just landed. Can you get us a proof tonight?',kw:/proof|figma|build|newsletter/i,
+  reply:'On it. Built in Slate from the latest Figma, links and UTMs checked. Proof v1 is in your inbox.',extra:()=>proof(1),
+  after:t=>{state.Figma='Received';state.Proof='v1 sent to you';setStatus('Proof v1 out');activity(t,'Built mailing from Figma, proof v1 sent')}},
+ {ask:'Wyatt wants the date changed to September and the headline bigger.',kw:/date|headline|change|edit|bigger|font|september/i,
+  reply:'Done. Date updated to September 2026 and the headline is larger. Proof v2 is in your inbox.',extra:()=>proof(2),
+  after:t=>{state.Proof='v2 sent to you';setStatus('Proof v2 out');activity(t,'Edits applied, proof v2 sent')}},
+ {ask:'Remind me who the audience is?',kw:/audience|who|list|query|segment/i,
+  reply:'Same build as the Q3 send:',extra:()=>AUD,
+  after:t=>{state.Audience='2026 Q3 Newsletter query';activity(t,'Audience confirmed')}},
+ {ask:'What time do you recommend sending?',kw:/time|when|schedule|recommend/i,
+  reply:"Your data says 8 to 10am in each recipient's local time gets the best opens. Want me to schedule it there?",extra:()=>TIMECARD,
+  after:t=>{state.Send='8–10am local (recommended)';activity(t,'Recommended 8–10am local')}},
+ {ask:'Yes. Send a proof to Conor first and wait for his approval.',kw:/yes|conor|approv|go ahead/i,
+  reply:"Proof sent to Conor. I'll hold the send until he approves.",extra:()=>statusCard(0),
+  after:(t,node)=>{state.Approver='Conor';setStatus('Waiting on approval',true);activity(t,'Proof sent to Conor, waiting on approval');
+   setTimeout(()=>{if(!node.isConnected)return;const c=node.querySelector('.card');c.outerHTML=statusCard(1);setStatus('Approved',false);activity('Fri 9:12 AM','Conor approved');renderFields();
+    setTimeout(()=>{if(!node.isConnected)return;const c2=node.querySelector('.card');c2.outerHTML=statusCard(2);state.Send='Fri, 8–10am local';setStatus('Scheduled');activity('Fri 9:13 AM','Scheduled for 8–10am local');renderFields();
+     add('ag','<div class="bub">Conor approved. Scheduled for Friday, 8 to 10am in each recipient\'s local time.</div>','Fri 9:13 AM')},1600)},2200)}}
+];
+function showSugg(){sugg.innerHTML='';$('#prog').innerHTML=FLOW.map((_,i)=>`<i class="${i<step?'on':''}"></i>`).join('')+`<span>${Math.min(step,FLOW.length)} of ${FLOW.length}</span>`;$('#tapl').style.display=step>=FLOW.length?'none':'';if(step>=FLOW.length){sugg.innerHTML='<span class="note">Scheduled. That\'s the full demo. Tap Start over to run it again.</span>';return}
+ const b=document.createElement('button');b.type='button';b.textContent=FLOW[step].ask;b.onclick=()=>send(FLOW[step].ask);sugg.appendChild(b)}
+function send(text){if(busy||!text.trim())return;const t=TIMES[Math.min(step,TIMES.length-1)];
+ add('me',`<div class="bub">${esc(text)}</div>`,t);
+ const s=FLOW[step];busy=true;sugg.innerHTML='';
+ const ty=add('ag','<div class="bub typing"><i></i><i></i><i></i></div>',t);
+ setTimeout(()=>{ty.remove();
+  if(!s||!s.kw.test(text)){add('ag','<div class="bub">This prototype runs a scripted demo, so try the suggested request below.</div>',t);busy=false;showSugg();return}
+  const node=add('ag',`<div class="bub">${esc(s.reply)}</div>${s.extra()}`,t);s.after(t,node);renderFields();step++;busy=false;showSugg()},1100)}
+$('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';send(v)});
+function reset(){step=0;busy=false;state=base();log.innerHTML='';act.innerHTML='';setStatus('Waiting on request');renderFields();add('ag','<div class="bub">Hi! Send me a request and I\'ll handle the build in Slate, proofs included. Tap the orange request below to start.</div>','8:40 PM');showSugg()}
+$('#reset').addEventListener('click',reset);
+const vid=$('#vid'),vw=$('#vwrap');
+const start=()=>{vw.classList.add('played');vid.controls=true;const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})};
+$('#play').addEventListener('click',start);
+vid.addEventListener('play',()=>{vw.classList.add('played');vid.controls=true});
+reset();
+}
+</script>
+</body>
+</html>
